@@ -1,6 +1,8 @@
 import { 
     workouts,
-    addWorkout
+    addWorkout,
+    deleteWorkout,
+    completeWorkout
 } from "./data.js";
 
 import { 
@@ -106,4 +108,30 @@ workoutForm.addEventListener(
          workoutForm.reset();
     }
 );
-        
+
+workoutList.addEventListener(
+    "click",
+    function (event) {
+        const id =
+        Number(event.target.dataset.id);
+
+        if (event.target.classList.contains(
+"delete-btn")) {
+            deleteWorkout(id);
+            renderWorkouts(
+                workouts,
+                workoutList
+            );
+            updateSummary(workouts);
+        }
+        if (event.target.classList.contains(
+"complete-btn")) {
+            completeWorkout(id);
+            renderWorkouts(
+                workouts,
+                workoutList
+            );
+            updateSummary(workouts);
+        }
+    }
+);

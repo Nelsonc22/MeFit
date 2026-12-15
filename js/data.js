@@ -46,3 +46,37 @@ export let workouts = JSON.parse(workoutJSON);
 export function addWorkout(newWorkout) {
     workouts.push(newWorkout);
 }
+
+export function deleteWorkout(id) {
+
+    const index = 
+    workouts.findIndex(
+        workout => workout.id === id
+    );
+
+    if (index !== -1) {
+        workouts.splice(index, 1);
+    }
+    
+}
+
+export function completeWorkout(id) {
+
+     const index =
+        workouts.findIndex(
+            workout => workout.id === id
+        );
+
+    if (index !== -1) {
+
+        workouts[index] = {
+
+            ...workouts[index],
+
+            completed: true
+
+        };
+
+    }
+
+}
