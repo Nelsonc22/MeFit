@@ -10,6 +10,10 @@ import {
     updateSummary
 } from "./ui.js";
 
+import {
+    getMotivationQuote
+} from "./services/api.js";
+
 const workoutList = document.getElementById("workout-list");
 
 // Initial render of workouts and summary
@@ -28,6 +32,12 @@ document.getElementById("message");
 
 const searchInput =
 document.getElementById("search-input");
+
+const quoteButton =
+document.getElementById("quote-btn");
+
+const quoteText = 
+document.getElementById("quote-text");
 
 searchInput.addEventListener(
     "keyup",
@@ -135,3 +145,22 @@ workoutList.addEventListener(
         }
     }
 );
+
+quoteButton.addEventListener(
+    "click",
+    async function() {
+        quoteText.textContent =
+        "loading motivation.."
+        try {
+            const quote =
+            await getMotivationQuote();
+
+            quoteText.textContent =
+            `"${quote.advice}"`;
+        } catch(error) {
+            quoteText.textContent =
+            "Unable to load quote. Please try again"
+        }
+    }
+);
+

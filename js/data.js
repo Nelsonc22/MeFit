@@ -1,3 +1,6 @@
+import { Workout }
+from "./models/Workout.js";
+
 const workoutJSON = `[
 {
   "id": 1,
@@ -41,7 +44,21 @@ const workoutJSON = `[
 }
 ]`;
 
-export let workouts = JSON.parse(workoutJSON);
+const parsedWorkouts =
+JSON.parse(workoutJSON);
+
+export let workouts =
+parsedWorkouts.map(
+    workout =>
+        new Workout(
+            workout.id,
+            workout.exerciseName,
+            workout.muscleGroup,
+            workout.sets,
+            workout.reps,
+            workout.completed
+        )
+);
 
 export function addWorkout(newWorkout) {
     workouts.push(newWorkout);
